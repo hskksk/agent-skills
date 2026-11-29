@@ -2,7 +2,7 @@
 
 Catalog of [Agent Skills](https://agentskills.io/specification) under `skills/`, installable via [skills.sh](https://skills.sh). Discovery artifacts are built in CI; releases are automated on `main` (see [README.md](README.md)).
 
-Skill prose and references are English, except skills about Japanese (`japanese-writing`). **Commit messages, PR titles, PR bodies, CI workflow text, and other repo automation must use English** and [Conventional Commits](https://www.conventionalcommits.org/) so [semantic-release](https://semantic-release.gitbook.io/) can semver the catalog.
+Skill prose and references are English, except skills about Japanese (`japanese-prose`). **Commit messages, PR titles, PR bodies, CI workflow text, and other repo automation must use English** and [Conventional Commits](https://www.conventionalcommits.org/) so [semantic-release](https://semantic-release.gitbook.io/) can semver the catalog.
 
 ## Development
 
@@ -34,8 +34,8 @@ Pull requests are checked by the [Conventional Commits](.github/workflows/conven
 Examples:
 
 ```
-feat: add japanese-writing skill
-fix(japanese-writing): align SKILL.md with references
+feat: add japanese-prose skill
+fix(japanese-prose): align SKILL.md with references
 docs: document metadata.version release flow
 ci: validate PR titles for conventional commits
 chore: bump yaml dependency
@@ -45,7 +45,7 @@ Rules:
 
 - Use the imperative mood (`add`, not `added` / `adds`).
 - Keep the subject line ≤ 72 characters; no trailing period.
-- Scope is optional; use a skill id (`japanese-writing`) or area (`ci`, `discovery`, `release`) when it helps.
+- Scope is optional; use a skill id (`japanese-prose`) or area (`ci`, `discovery`, `release`) when it helps.
 - Reference issues in the footer when useful: `Fixes #123`.
 
 ### Version bump mapping (this repo)

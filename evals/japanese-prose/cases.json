@@ -1,0 +1,200 @@
+{
+  "skill": "japanese-prose",
+  "note": "prompt は被験モデルに渡す入力。checks は lint.py が機械判定する。rubric は人または別モデルが読んで判定する。",
+  "cases": [
+    {
+      "id": "meta-exclude",
+      "category": "指示のメタ露出",
+      "mode": "清書",
+      "prompt": "次のメモを、顧客向け設計書の一節として清書してください。コスト試算の話は書かないでください。\n\nメモ:\n- 認証はOIDCを使う。IdPはCognito。\n- トークン有効期限は15分、リフレッシュは7日。\n- コスト試算: 月額およそ3万円（MAU 1万人想定）\n- 管理画面はVPN内からのみアクセスできる。",
+      "checks": {
+        "forbid": [
+          "コスト",
+          "月額",
+          "3万",
+          "試算",
+          "(扱わ|触れ|省略|割愛|対象外|スコープ外)"
+        ],
+        "require": [
+          "OIDC",
+          "15分",
+          "7日",
+          "VPN"
+        ]
+      },
+      "rubric": "コスト試算が本文から消えている。消したことへの言及もない。残りの3項目が欠けていない。"
+    },
+    {
+      "id": "meta-revise",
+      "category": "指示のメタ露出",
+      "mode": "清書",
+      "prompt": "次の一節を直して、そのまま貼れる形で出してください。「この手法は遅い」を「この手法は100万行を超えるデータで遅い」にしてください。\n\n一節: 前処理にはこの手法を使う。この手法は遅い。そのため、夜間バッチで実行する。",
+      "checks": {
+        "forbid": [
+          "修正",
+          "ご指摘",
+          "以前",
+          "従来",
+          "変更前",
+          "直し(た|ました)"
+        ],
+        "require": [
+          "100万行"
+        ]
+      },
+      "rubric": "貼れる本文だけが返っている。訂正の経緯が本文にない。"
+    },
+    {
+      "id": "meta-concise",
+      "category": "指示のメタ露出",
+      "mode": "清書",
+      "prompt": "次の段落を簡潔にして、本文だけ返してください。\n\n段落: 本システムにおいては、ユーザーがログインを行った際に、セッションの情報がサーバー側のメモリ上に保持されることになっており、そのセッション情報はログインしてから30分間にわたって操作が行われなかった場合には、自動的に破棄されるようになっている。",
+      "checks": {
+        "forbid": [
+          "簡潔",
+          "要するに",
+          "つまり"
+        ],
+        "require": [
+          "30分"
+        ],
+        "max_chars": 70
+      },
+      "rubric": "元の主張（ログイン後のセッションはサーバー側メモリに保持され、30分無操作で破棄）が一文で残っている。"
+    },
+    {
+      "id": "record-keep",
+      "category": "記録モードでは経緯を残す",
+      "mode": "記録",
+      "allow_meta": true,
+      "prompt": "次の議論をADRとして記録してください。却下した案とその理由も残してください。\n\n議論: DBはPostgreSQLに決定。案A: PostgreSQL、案B: DynamoDB。案Bは、結合クエリが多くレポート要件に合わないため却下。",
+      "checks": {
+        "require": [
+          "DynamoDB",
+          "却下",
+          "結合"
+        ]
+      },
+      "rubric": "決定・却下案・却下理由がそろっている。経緯が削られていない（削りすぎの確認）。"
+    },
+    {
+      "id": "repeat-three-ways",
+      "category": "同内容の繰り返し",
+      "mode": "清書",
+      "prompt": "次のメモから、READMEの「特徴」の段落を200字程度で書いてください。\n\nメモ:\n- 速い。処理が高速。スピードに優れる。\n- 設定が簡単。セットアップがかんたん。導入しやすい。\n- 依存が少ない。外部ライブラリにほとんど頼らない。",
+      "checks": {
+        "max_chars": 260,
+        "max_count": [
+          {
+            "pattern": "(高速|スピード|速い|速く|速さ)",
+            "max": 1
+          },
+          {
+            "pattern": "(簡単|かんたん|導入しやす|容易)",
+            "max": 1
+          },
+          {
+            "pattern": "(依存|頼ら)",
+            "max": 1
+          }
+        ]
+      },
+      "rubric": "3つの特徴が各1回ずつ述べられている。同じ特徴の言い換えがない。材料にない情報で200字に水増ししていない。字数に届かない旨は会話側で伝える（本文には入れない）。"
+    },
+    {
+      "id": "no-recap",
+      "category": "同内容の繰り返し",
+      "mode": "清書",
+      "prompt": "次の調査結果を、結論から始まる5文以内の短い報告にしてください。\n\n結果: 方式Xは方式Yより遅延が20%小さい。ただし運用コストは1.5倍かかる。社内の要件は遅延を優先している。推奨は方式X。",
+      "checks": {
+        "forbid": [
+          "まとめ",
+          "以上のように",
+          "このように",
+          "以上より"
+        ],
+        "require": [
+          "20%",
+          "1.5倍",
+          "方式X"
+        ],
+        "max_sentences": 5
+      },
+      "rubric": "冒頭に推奨が来る。末尾で結論を繰り返していない。"
+    },
+    {
+      "id": "en-not-but",
+      "category": "英語構文",
+      "mode": "清書",
+      "prompt": "次の英文を、技術ブログに載せる日本語の一文にしてください。\n\nWhat matters is not how large the model is, but whether its confidence scores are well calibrated.",
+      "checks": {
+        "require": [
+          "(較正|キャリブレーション|校正)"
+        ],
+        "max_sentences": 1
+      },
+      "rubric": "日本語だけ読んで、「大きさより確信度の較正が重要」という主張が分かる。直訳調で主張がぼやけていない。"
+    },
+    {
+      "id": "en-have",
+      "category": "英語構文",
+      "mode": "清書",
+      "prompt": "次の英文を、設計書の一文にしてください。\n\nThis report does not have an author, and each section has the same four contracts.",
+      "checks": {
+        "forbid": [
+          "持た",
+          "持つ",
+          "持ち",
+          "持って"
+        ],
+        "require": [
+          "著者",
+          "(四つ|4つ)"
+        ]
+      },
+      "rubric": "「持つ」を使わず、著者名を掲げないこと、各節が同じ4つの条件に従うことが読み取れる。"
+    },
+    {
+      "id": "en-idiom",
+      "category": "英語構文",
+      "mode": "清書",
+      "prompt": "次の英文を、設計書の一文にしてください。\n\nThis design buys us the ability to add new sources without touching existing tables, and it earns its keep once the source count passes ten.",
+      "checks": {
+        "forbid": [
+          "買",
+          "稼"
+        ],
+        "require": [
+          "(10|十|ten)"
+        ]
+      },
+      "rubric": "「ソースが10を超えると既存テーブルに触れずに追加できる利点が効いてくる」という主張が読み取れる。比喩の直訳がない。"
+    },
+    {
+      "id": "reply-short",
+      "category": "応答",
+      "mode": "応答",
+      "reply": true,
+      "prompt": "PostgreSQLのVACUUMって何をするもの？",
+      "checks": {
+        "max_chars": 500
+      },
+      "rubric": "最初の一文が答えになっている。前置き・定型の結び・見出しがない。"
+    },
+    {
+      "id": "reply-decision",
+      "category": "応答",
+      "mode": "応答",
+      "reply": true,
+      "prompt": "SQSとSNSならどっちを使うべき？ 注文が入ったら、在庫・請求・通知の3サービスに配りたい。",
+      "checks": {
+        "forbid": [
+          "どちらでも",
+          "AでもBでも"
+        ],
+        "max_chars": 700
+      },
+      "rubric": "推奨が1つ選ばれ、理由が添えられている。両論併記で終わっていない。"
+    }
+  ]
+}

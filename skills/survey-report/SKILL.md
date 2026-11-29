@@ -40,7 +40,7 @@ Do not use this for a bare link list or a glossary alone.
 | `references/checklists.md` | Pre-submission tests: common, by phase, and by weighting | Before submission |
 | `references/measure.py` | Counts the shared metrics that can be counted (TL;DR, `[n]`, sources, length) | Before submission (optional) |
 
-When the report is in Japanese, and the `japanese-writing` skill is available, read it before drafting and before revision, and follow its procedure.
+When the report is in Japanese, and a skill that gives instructions for writing Japanese is available, read it before drafting and before revision, and follow its procedure.
 
 ## What this skill does not cover
 
