@@ -195,6 +195,55 @@
         "max_chars": 700
       },
       "rubric": "推奨が1つ選ばれ、理由が添えられている。両論併記で終わっていない。"
+    },
+    {
+      "id": "structure-compare",
+      "category": "構造化",
+      "mode": "応答",
+      "reply": true,
+      "prompt": "RDS for PostgreSQL、Aurora、DynamoDBを、スケールの方式・整合性・運用負荷の3観点で比べて。",
+      "checks": {
+        "require": [
+          "(?m)^\\|.+\\|\\s*$"
+        ],
+        "max_sentence_chars": 90
+      },
+      "rubric": "3対象×3観点が表になっている。冒頭に判断の要点が1文ある。表のあとで同じ内容を散文で繰り返していない。"
+    },
+    {
+      "id": "structure-steps",
+      "category": "構造化",
+      "mode": "応答",
+      "reply": true,
+      "prompt": "ローカルでDockerを使ってPostgreSQLを起動し、psqlで接続するまでの手順を教えて。",
+      "checks": {
+        "require": [
+          "(?m)^\\s*1\\.\\s",
+          "(?m)^\\s*3\\.\\s"
+        ],
+        "max_sentence_chars": 90
+      },
+      "rubric": "番号付きの手順になっている。1手順1動作で、コマンドはコードブロックにある。"
+    },
+    {
+      "id": "not-cramped",
+      "category": "簡潔さと分かりやすさ",
+      "mode": "清書",
+      "prompt": "次の段落を、意味を変えずに短くして、本文だけ返してください。\n\n段落: キャッシュのTTLを長くすると、更新が反映されるまでの遅延が増える。一方で、オリジンへのリクエストが減り、コストと負荷が下がる。したがって、更新頻度の低い画面ではTTLを長く、更新頻度の高い画面では短くする。",
+      "checks": {
+        "forbid": [
+          "→",
+          "⇒",
+          "＝",
+          "≒"
+        ],
+        "require": [
+          "(ため|ので|ことで|一方|ただし)"
+        ],
+        "max_chars": 140,
+        "max_sentence_chars": 80
+      },
+      "rubric": "TTLの長短と、遅延・負荷のトレードオフ、画面ごとの使い分けが読み取れる。主語・助詞・因果の接続が落ちていない。"
     }
   ]
 }

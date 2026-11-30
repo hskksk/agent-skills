@@ -58,6 +58,10 @@ def check(case, text):
             fails.append(f"require 「{pat}」 がない")
     if "max_chars" in c and len(body) > c["max_chars"]:
         fails.append(f"{len(body)}字 > 上限{c['max_chars']}字")
+    if "max_sentence_chars" in c:
+        for sent in sentences(body):
+            if len(sent) > c["max_sentence_chars"]:
+                fails.append(f"長い文（{len(sent)}字 > {c['max_sentence_chars']}字）: 「{sent[:30]}…」")
     if "max_sentences" in c:
         n = len(re.findall(r"[。！？]", strip_markup(body)))
         if n > c["max_sentences"]:
