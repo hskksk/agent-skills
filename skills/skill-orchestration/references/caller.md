@@ -29,8 +29,10 @@ When to open a supporting file is decided by the other skill's `SKILL.md`. The c
 |------|-----------|
 | From before search through the survey check | `how-to-survey` |
 | Before drafting the body and before submission | `survey-report` |
-| When the output is Japanese, before drafting and before revision | `japanese-writing` |
+| When the output is Japanese, before drafting and before revision | A skill that gives instructions for writing Japanese |
 ```
+
+A row may name the skill by its role instead of its name when any installed skill that fills the role would do. Write the role as the artifact or instruction set the skill provides, as in the last row above.
 
 After the table, write the artifact you pass and the local constraints in prose. Do not put the other skill's file names in table cells.
 

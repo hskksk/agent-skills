@@ -1,0 +1,1 @@
+DBはPostgreSQLに決定した。

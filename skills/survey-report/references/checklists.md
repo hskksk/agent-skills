@@ -97,10 +97,10 @@ A landscape figure is not required. Place one only when a figure makes the relat
 
 - Are source names not biased toward being the grammatical subject?
 - Do sentences not end with "X states" or "X writes" (「〜は述べる」「〜は書く」)?
-- Are calques and coined words that `japanese-writing` rejects still present?
+- Are calques and coined words that the Japanese-writing instructions reject still present?
 - Do the working terms 「前重心」「中重心」「後重心」「価値の中心」 stay out of the body?
 - Does the body expose production process the reader does not need, such as revision history, comparison with an old draft, or the writing session?
-- Did you fix repetition, nominalization, and empty prefaces with the `japanese-writing` revision procedure?
+- Did you fix repetition, nominalization, and empty prefaces with the revision procedure of the Japanese-writing instructions?
 - Do headings, paragraph breaks, tables, figures, and bold give a reader scanning on a diagonal something to hold onto?
 
 ### 9. Measurement
@@ -174,6 +174,6 @@ Run this only when you set a secondary weighting.
 7. Move independent enumerations to lists, and comparisons that share columns to tables.
 8. Split long sections where the explanatory role changes — question, mechanism, condition, exception — not by length.
 9. Replace source names with `[n]`, and put the subject back on the topic.
-10. When the report is in Japanese, fix repetition, nominalization, and empty prefaces with the `japanese-writing` revision procedure.
+10. When the report is in Japanese, fix repetition, nominalization, and empty prefaces with the revision procedure of the Japanese-writing instructions.
 11. Run `measure.py`.
 12. Run the common tests and the tests for the weighting you chose once more.

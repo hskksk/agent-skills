@@ -13,18 +13,18 @@ npx skills add hskksk/agent-skills
 一つのスキルだけ入れる場合:
 
 ```bash
-npx skills add hskksk/agent-skills --skill japanese-writing
+npx skills add hskksk/agent-skills --skill japanese-prose
 ```
 
 ## 入っているスキル
 
-`japanese-writing` 以外のスキル本文は英語である。`description` は各 `SKILL.md` のまま載せる。
+`japanese-prose` 以外のスキル本文は英語である。`description` は各 `SKILL.md` のまま載せる。
 
 | スキル | 説明（`SKILL.md` の `description`） |
 | --- | --- |
 | `argument-skeleton` | Draw a report's reasoning as a tagged diagram between the opening and the first section, and return that diagram plus one caption naming a chain, parallel supports, or a contrast. Use when two or more claims must be related, including branches that were ruled out. Do not use it for a single claim, a comparison table, or a landscape that is not an argument. |
 | `how-to-survey` | Define the survey question and scope, build a search plan, and systematically collect evidence and sources while judging sources on the web. Use when conducting a systematic web-based survey of a topic. |
-| `japanese-writing` | 日本語の技術文・レポート・ドキュメントを書く、英訳する、推敲する。直訳調・官公庁調・AI構文（〜と考えられます、見ていきましょう）を直す。Use when writing or revising Japanese technical prose. |
+| `japanese-prose` | 日本語で出力するときに使う。会話の応答、技術文・レポートの清書、議事録・変更履歴などの記録、英語からの翻訳、推敲が対象。何を書き何を書かないかを決め、直訳調・AI構文・同内容の繰り返し・指示のメタ露出を除いた日本語を返す。英語だけの成果物には使わない。Use for any Japanese output, including replies, drafting, translating, and revising. |
 | `survey-report` | Route a research request to Phase 1 (exploratory) or Phase 2 (verification and structuring), choose front, middle, or rear weighting and a reader level, and write the report. Deliver a map plus three questions, or a conclusion tied to its evidence. Use when routing research requests and writing landscape or decision-oriented survey reports. |
 | `narrative-report` | Use a business-narrative frame to shape a report in any field so that facts and changes carry context, meaning, a future to aim for, and the roles of the people involved. Use when a report in any field needs to explain why a change matters, what it means, and what future or choices it points toward—not merely prose or fictional storytelling. |
 | `skill-orchestration` | Decide how a caller and a callable skill are written when several skills are combined into one job. The boundary is the skill name and the other skill's procedure only; do not point at another skill's files. Use when writing or reviewing a skill that calls other skills, or a skill that other skills should be able to call. |
@@ -40,10 +40,14 @@ skills.sh の CLI は、リポジトリの `skills/<name>/SKILL.md` を探す。
 ```text
 skills.sh.json
 skills/
-  japanese-writing/
+  japanese-prose/
     SKILL.md
     references/
-      japanese.md
+      reply.md
+      selection.md
+      from-english.md
+      sentence.md
+      document.md
 ```
 
 長い規則は `references/` に分ける。`SKILL.md` には、いつそのファイルを読むかを書く。

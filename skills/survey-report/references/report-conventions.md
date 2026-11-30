@@ -28,4 +28,4 @@ Write the report in the language the user asked for. Keep the marker headings `#
 
 ## Working notes stay out of the body
 
-Do not include, in the finished report, working notes used to choose weighting or reader level, revision history, writing-session notes, or other production process the reader does not need. When you draft or revise Japanese prose, also follow the `japanese-writing` skill if it is available.
+Do not include, in the finished report, working notes used to choose weighting or reader level, revision history, writing-session notes, or other production process the reader does not need. When you draft or revise Japanese prose, also follow a skill that gives instructions for writing Japanese, if one is available.

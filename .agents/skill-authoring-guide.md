@@ -2,7 +2,7 @@
 
 This guide is for designing skills that are easy to reuse and, later, to split, merge, or promote. Do not pack a skill's content into one long instruction. Aim for a shape that, given the user's request, selects the pieces it needs and points at the right procedure and references.
 
-Skill prose in this catalog is English, except skills about Japanese such as `japanese-writing`.
+Skill prose in this catalog is English, except skills about Japanese such as `japanese-prose`.
 
 ## Design basics
 
