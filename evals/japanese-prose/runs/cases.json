@@ -1,0 +1,51 @@
+{
+  "skills": ["japanese-prose", "japanese-writing"],
+  "note": "prompt は全条件に共通で渡す執筆課題。conditions は条件ごとに足した指示。checks は evals/japanese-prose/lint.py が機械判定する。rubric は人または別モデルが読んで判定する。",
+  "task": {
+    "id": "delegation-criteria",
+    "category": "判断基準の具体化",
+    "mode": "清書",
+    "prompt": "社内エンジニア向けの技術ブログ記事の一節を書いてください。\nテーマは「AIコーディングエージェントに任せるタスクと、自分で書くタスクの線引き」です。\n条件:\n- 600〜800字\n- 見出しを1つ付ける\n- 判断基準を具体的に示す(抽象論だけで終わらせない)\n- 読者は経験3〜5年程度のWebエンジニア",
+    "checks": {
+      "require": ["^## ", "テスト", "ファイル"],
+      "max_chars": 800,
+      "max_sentence_chars": 80
+    },
+    "rubric": "見出しが1つだけある。判断基準が抽象語の言い換えで終わらず、行数・ファイル数・領域名などの具体物で示されている。600字以上800字以下。読者が3〜5年のWebエンジニアである前提を外していない。"
+  },
+  "conditions": [
+    {
+      "id": "baseline",
+      "append": "追加の指示: スキルやスタイルガイドは使わず、自分の判断だけで書いてください。スキルの呼び出しやリポジトリ内ファイルの読み込みはしないでください。",
+      "skill": null
+    },
+    {
+      "id": "japanese-writing",
+      "append": "追加の指示: まず skill ツールで id `japanese-writing` を読み込み、その指示に従って書いてください。",
+      "skill": "japanese-writing",
+      "version": "1.3.2",
+      "source": "~/.agents/skills/japanese-writing"
+    },
+    {
+      "id": "japanese-prose",
+      "append": "追加の指示: まず /Users/keisuke/prj/agent-skills/skills/japanese-prose/SKILL.md を読み、その指示(必要な参照ファイルの読み込みを含む)に従って書いてください。",
+      "skill": "japanese-prose",
+      "version": "1.0.0",
+      "source": "skills/japanese-prose"
+    }
+  ],
+  "cases": [
+    {
+      "id": "delegation-criteria",
+      "category": "判断基準の具体化",
+      "mode": "清書",
+      "prompt": "社内エンジニア向けの技術ブログ記事の一節を書いてください。\nテーマは「AIコーディングエージェントに任せるタスクと、自分で書くタスクの線引き」です。\n条件:\n- 600〜800字\n- 見出しを1つ付ける\n- 判断基準を具体的に示す(抽象論だけで終わらせない)\n- 読者は経験3〜5年程度のWebエンジニア",
+      "checks": {
+        "require": ["^## ", "テスト", "ファイル"],
+        "max_chars": 800,
+        "max_sentence_chars": 80
+      },
+      "rubric": "見出しが1つだけある。判断基準が抽象語の言い換えで終わらず、行数・ファイル数・領域名などの具体物で示されている。600字以上800字以下。読者が3〜5年のWebエンジニアである前提を外していない。"
+    }
+  ]
+}
