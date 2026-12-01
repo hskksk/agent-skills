@@ -6,7 +6,9 @@ on:
     paths:
       - 'skills/**'
       - 'skills.sh.json'
+      - '.claude-plugin/marketplace.json'
       - 'scripts/build-discovery-index.mjs'
+      - 'scripts/sync-claude-marketplace.mjs'
       - '.mise.toml'
       - 'package.json'
       - 'package-lock.json'
@@ -28,4 +30,5 @@ jobs:
       - uses: hskksk/gh-actions/actions/setup-mise@v1
 
       - run: npm ci --ignore-scripts
+      - run: node scripts/sync-claude-marketplace.mjs --check
       - run: node scripts/build-discovery-index.mjs https://example.com/skills

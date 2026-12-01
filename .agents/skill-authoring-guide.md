@@ -140,4 +140,4 @@ Check behavior with a realistic example request that fits the skill. When the ou
 
 ## Promises specific to this repository
 
-The catalog rules for this repository have their source of truth in [`../AGENTS.md`](../AGENTS.md). When you add a skill, also add it to `groupings` in [`../skills.sh.json`](../skills.sh.json). When you create a new skill or a change, also check layout, metadata, release, and commit conventions, and do not copy them into this guide.
+The catalog rules for this repository have their source of truth in [`../AGENTS.md`](../AGENTS.md). When you add a skill, add it to `groupings` in [`../skills.sh.json`](../skills.sh.json), then regenerate [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) so the same `skills/<name>/` directory is published to skills.sh and the Claude Code marketplace. When you create a new skill or a change, also check layout, metadata, release, and commit conventions, and do not copy them into this guide.

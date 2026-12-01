@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-discovery-index.mjs",
+    "marketplace": "node scripts/sync-claude-marketplace.mjs",
     "release": "semantic-release"
   },
   "dependencies": {

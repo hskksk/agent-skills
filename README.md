@@ -1,6 +1,6 @@
 # agent-skills
 
-AI エージェント向けスキルのカタログ。 [Agent Skills](https://agentskills.io/specification) の `SKILL.md` を `skills/` に置き、[skills.sh](https://skills.sh) からインストールできるようにしてある。
+AI エージェント向けスキルのカタログ。 [Agent Skills](https://agentskills.io/specification) の `SKILL.md` を `skills/` に置き、[skills.sh](https://skills.sh) と Claude Code のマーケットプレイスからインストールできるようにしてある。スキルの実体は `skills/<name>/` の一つで、配信先ごとに複製しない。
 
 <a href="https://skills.sh/hskksk/agent-skills"><img alt="skills.sh" src="https://skills.sh/b/hskksk/agent-skills?style=for-the-badge" height="28"></a>
 
@@ -14,6 +14,13 @@ npx skills add hskksk/agent-skills
 
 ```bash
 npx skills add hskksk/agent-skills --skill japanese-prose
+```
+
+Claude Code では、同じディレクトリをプラグインとして入れる。マーケットプレイス名は `hskksk-skills` である。
+
+```text
+/plugin marketplace add hskksk/agent-skills
+/plugin install japanese-prose@hskksk-skills
 ```
 
 ## 入っているスキル
@@ -38,6 +45,8 @@ npx skills add hskksk/agent-skills --skill japanese-prose
 skills.sh の CLI は、リポジトリの `skills/<name>/SKILL.md` を探す。`name` はディレクトリ名と一致させ、小文字・数字・ハイフンだけにする。
 
 ```text
+.claude-plugin/
+  marketplace.json
 skills.sh.json
 skills/
   japanese-prose/
@@ -52,11 +61,19 @@ skills/
 
 長い規則は `references/` に分ける。`SKILL.md` には、いつそのファイルを読むかを書く。
 
-`skills.sh.json` は skills.sh のリポジトリページでのグループ表示だけを変える。インストール内容は変わらない。新しいスキルは `groupings` に追加する。
+`skills.sh.json` は skills.sh のリポジトリページでのグループ表示を決める。インストール内容は変わらない。新しいスキルは `groupings` に追加する。グループのタイトルは、Claude Code マーケットプレイスの `category` になる。
+
+`.claude-plugin/marketplace.json` は、各スキルを `source: ./skills/<name>` のプラグインとして並べたカタログである。中身は `SKILL.md` と `skills.sh.json` から生成する。スキルを追加したとき、および `description`、`license`、`metadata.author`、グループ分けを変えたときは、次を実行する。
+
+```bash
+node scripts/sync-claude-marketplace.mjs
+```
+
+手順の詳細は [AGENTS.md](AGENTS.md)。
 
 ## CI とリリース
 
-`main` への pull request では、フロントマター、ディレクトリ名、参照ファイル、`skills.sh.json` を検証する（Agent Skills Discovery workflow）。
+`main` への pull request では、フロントマター、ディレクトリ名、参照ファイル、`skills.sh.json`、`.claude-plugin/marketplace.json` を検証する（Agent Skills Discovery workflow）。
 
 Issue や PR のコメント・本文で `/oc` や `/opencode` を書くと OpenCode workflow（`hskksk/gh-actions` の reusable workflow）が動く。調査用の `/oci`・`/oca` なども同様。リポジトリの **Secrets** に `OPENCODE_API_KEY`（Zen / `opencode/*`）と、必要なら `OPENCODE_GO_API_KEY`（`opencode-go/*`）を登録する。追加でトリガーできる GitHub ログインは **Variables** の `OPENCODE_TRIGGER_ALLOWLIST`（カンマ区切り）で指定する。
 
