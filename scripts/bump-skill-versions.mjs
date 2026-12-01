@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
 
@@ -92,5 +92,10 @@ if (targets.length === 0) {
 }
 
 for (const directory of targets) {
+  const skillFile = join('skills', directory, 'SKILL.md');
+  if (!existsSync(skillFile)) {
+    console.log(`Skip ${skillFile}: removed since the last release`);
+    continue;
+  }
   bumpSkill(directory, version);
 }
