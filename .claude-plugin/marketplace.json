@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "hskksk-skills",
+  "description": "Agent skills for writing, research, diagrams, SQL, and pull requests. Each plugin is the skills/<name>/ directory in this repository, the same files skills.sh installs.",
+  "owner": {
+    "name": "hskksk",
+    "url": "https://github.com/hskksk/agent-skills"
+  },
+  "forceRemoveDeletedPlugins": true,
+  "plugins": [
+    {
+      "name": "argument-skeleton",
+      "description": "Draw a report's reasoning as a tagged diagram between the opening and the first section, and return that diagram plus one caption naming a chain, parallel supports, or a contrast. Use when two or more claims must be related, including branches that were ruled out. Do not use it for a single claim, a comparison table, or a landscape that is not an argument.",
+      "source": "./skills/argument-skeleton",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/argument-skeleton",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "d2-diagram",
+      "description": "Write a D2 diagram with elk, a d2-legend, fully qualified keys, a markdown title, and ${} substitution. Use when writing or fixing a D2 diagram.",
+      "source": "./skills/d2-diagram",
+      "category": "Query and diagram",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/d2-diagram",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "duckdb-sql",
+      "description": "Write analytical DuckDB SQL. Choose Friendly SQL, nested types, direct file queries, PIVOT, and macros. Use when writing or reviewing analytical DuckDB SQL.",
+      "source": "./skills/duckdb-sql",
+      "category": "Query and diagram",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/duckdb-sql",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "how-to-survey",
+      "description": "Define the survey question and scope, build a search plan, and systematically collect evidence and sources while judging sources on the web. Use when conducting a systematic web-based survey of a topic.",
+      "source": "./skills/how-to-survey",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/how-to-survey",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "japanese-prose",
+      "description": "日本語で出力するときに使う。会話の応答、技術文・レポートの清書、議事録・変更履歴などの記録、英語からの翻訳、推敲が対象。何を書き何を書かないかを決め、直訳調・AI構文・同内容の繰り返し・指示のメタ露出を除いた日本語を返す。英語だけの成果物には使わない。Use for any Japanese output, including replies, drafting, translating, and revising.",
+      "source": "./skills/japanese-prose",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/japanese-prose",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "markdoc",
+      "description": "Write Markdoc with its tags, attributes, annotations, variables, functions, conditionals, and partials, and return that source. Use when writing or revising a Markdoc document. Do not use it for a host's custom tag set, a validation command, or the output language.",
+      "source": "./skills/markdoc",
+      "category": "Query and diagram",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/markdoc",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "narrative-report",
+      "description": "Use a business-narrative frame to shape a report in any field so that facts and changes carry context, meaning, a future to aim for, and the roles of the people involved. Use when a report in any field needs to explain why a change matters, what it means, and what future or choices it points toward—not merely prose or fictional storytelling.",
+      "source": "./skills/narrative-report",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/narrative-report",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "pr-steward",
+      "description": "After a PR is opened, delegate watching and small fixes to a cheaper subagent. Autonomously handle lint, format, and clear CI fixes, and escalate design judgment or scope-expanding comments to the parent as a structured handoff. Use when a parent agent has opened a PR and should delegate babysitting without burning the main context on trivial follow-ups.",
+      "source": "./skills/pr-steward",
+      "category": "Development",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/pr-steward",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "skill-orchestration",
+      "description": "Decide how a caller and a callable skill are written when several skills are combined into one job. The boundary is the skill name and the other skill's procedure only; do not point at another skill's files. Use when writing or reviewing a skill that calls other skills, or a skill that other skills should be able to call.",
+      "source": "./skills/skill-orchestration",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/skill-orchestration",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
+      "name": "survey-report",
+      "description": "Route a research request to Phase 1 (exploratory) or Phase 2 (verification and structuring), choose front, middle, or rear weighting and a reader level, and write the report. Deliver a map plus three questions, or a conclusion tied to its evidence. Use when routing research requests and writing landscape or decision-oriented survey reports.",
+      "source": "./skills/survey-report",
+      "category": "Writing",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/survey-report",
+      "repository": "https://github.com/hskksk/agent-skills"
+    }
+  ]
+}

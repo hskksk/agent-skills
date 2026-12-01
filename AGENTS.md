@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Catalog of [Agent Skills](https://agentskills.io/specification) under `skills/`, installable via [skills.sh](https://skills.sh). Discovery artifacts are built in CI; releases are automated on `main` (see [README.md](README.md)).
+Catalog of [Agent Skills](https://agentskills.io/specification) under `skills/`, installable via [skills.sh](https://skills.sh) and the Claude Code marketplace (`.claude-plugin/marketplace.json`). Discovery artifacts are built in CI; releases are automated on `main` (see [README.md](README.md)).
 
 Skill prose and references are English, except skills about Japanese (`japanese-prose`). **Commit messages, PR titles, PR bodies, CI workflow text, and other repo automation must use English** and [Conventional Commits](https://www.conventionalcommits.org/) so [semantic-release](https://semantic-release.gitbook.io/) can semver the catalog.
 
@@ -8,10 +8,34 @@ Skill prose and references are English, except skills about Japanese (`japanese-
 
 ```bash
 npm ci --ignore-scripts
+node scripts/sync-claude-marketplace.mjs --check
 node scripts/build-discovery-index.mjs https://example.com/skills
 ```
 
 Do not commit `dist/`; release workflow attaches it to GitHub Releases.
+
+## Distribution
+
+Each skill lives once, at `skills/<name>/`. [skills.sh](https://skills.sh) installs that `SKILL.md`. The Claude Code marketplace in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) publishes the same directory: the plugin `source` is `./skills/<name>`, and Claude Code loads the root `SKILL.md` as the skill. Keep the skill directory free of `.claude-plugin/plugin.json`. The marketplace entry is the manifest, and a manifest inside the skill would ship in the skills.sh archive.
+
+The marketplace name is `hskksk-skills`. Claude Code reserves the marketplace name `agent-skills`. Point `source` at the real skill directory. Claude Code skips a marketplace path that is a symlink.
+
+```text
+/plugin marketplace add hskksk/agent-skills
+/plugin install <skill>@hskksk-skills
+```
+
+Plugin entries omit `version`. Claude Code then versions a relative-path plugin from the commit of that directory, so a later commit updates the installed copy. A `version` string pins the cached copy until the string itself changes.
+
+[`scripts/sync-claude-marketplace.mjs`](scripts/sync-claude-marketplace.mjs) writes `marketplace.json` from `skills/*/SKILL.md` and [`skills.sh.json`](skills.sh.json). `description`, `license`, and `metadata.author` come from the skill frontmatter. The `skills.sh.json` group title becomes the plugin `category`. `forceRemoveDeletedPlugins` is set, so a skill removed from this catalog is uninstalled for users of the marketplace.
+
+When you add a skill, change that frontmatter, or change a `skills.sh.json` group:
+
+1. Add `skills/<name>/SKILL.md`, with `name` equal to the directory name.
+2. Add `<name>` to one group in `skills.sh.json`.
+3. Run `node scripts/sync-claude-marketplace.mjs`.
+
+CI runs `node scripts/sync-claude-marketplace.mjs --check` and fails when the catalog and the skill directories disagree.
 
 ## Commits and PR titles
 
