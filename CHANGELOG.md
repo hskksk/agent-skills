@@ -1,3 +1,18 @@
+# [1.11.0](https://github.com/hskksk/agent-skills/compare/v1.10.1...v1.11.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** grant contents read to the opencode caller ([#33](https://github.com/hskksk/agent-skills/issues/33)) ([57ed0fb](https://github.com/hskksk/agent-skills/commit/57ed0fb47750e44d331589bdc792b3da5bda495e))
+* **japanese-prose:** keep sentences short with structure, not compression ([0346ac4](https://github.com/hskksk/agent-skills/commit/0346ac45704e4d2998a5b70a4b3a7f233c96cd42))
+* **release:** skip skills removed since the last tag ([#36](https://github.com/hskksk/agent-skills/issues/36)) ([190696f](https://github.com/hskksk/agent-skills/commit/190696fce8e1d1b1a1f681863eb468d45cdd8274))
+
+
+### Features
+
+* **japanese-prose:** rename from japanese-writing and split by mode ([2905213](https://github.com/hskksk/agent-skills/commit/290521356c32a1bb15ff94b34bf3dde805fc4e48))
+* publish skills through a Claude Code marketplace ([#34](https://github.com/hskksk/agent-skills/issues/34)) ([e95081a](https://github.com/hskksk/agent-skills/commit/e95081a0eb1ecaa8d1642f9fb06d72476de5889e))
+
 ## [1.10.1](https://github.com/hskksk/agent-skills/compare/v1.10.0...v1.10.1) (2026-11-19)
 
 # [1.10.0](https://github.com/hskksk/agent-skills/compare/v1.9.0...v1.10.0) (2026-10-30)

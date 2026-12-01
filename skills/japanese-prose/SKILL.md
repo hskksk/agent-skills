@@ -4,8 +4,9 @@ description: 日本語で出力するときに使う。会話の応答、技術�
 license: MIT
 metadata:
   author: hskksk
-  version: 1.0.0
+  version: 1.11.0
 ---
+
 
 # 日本語で書く
 
