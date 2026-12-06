@@ -31,7 +31,7 @@ Claude Code では、同じディレクトリをプラグインとして入れ�
 | --- | --- |
 | `argument-skeleton` | Draw a report's reasoning as a tagged diagram between the opening and the first section, and return that diagram plus one caption naming a chain, parallel supports, or a contrast. Use when two or more claims must be related, including branches that were ruled out. Do not use it for a single claim, a comparison table, or a landscape that is not an argument. |
 | `how-to-survey` | Define the survey question and scope, build a search plan, and systematically collect evidence and sources while judging sources on the web. Use when conducting a systematic web-based survey of a topic. |
-| `japanese-prose` | 日本語で出力するときに使う。会話の応答、技術文・レポートの清書、議事録・変更履歴などの記録、英語からの翻訳、推敲が対象。何を書き何を書かないかを決め、直訳調・AI構文・同内容の繰り返し・指示のメタ露出を除いた日本語を返す。英語だけの成果物には使わない。Use for any Japanese output, including replies, drafting, translating, and revising. |
+| `japanese-prose` | 日本語での回答、説明、技術文書、レポート、議事録、翻訳、推敲に使用する。読み手の理解を中心に、情報の選択・補完、論理構造、説明順序、日本語表現を最適化し、自然で明瞭かつ理解しやすい日本語を生成する。簡潔さや形式的な正しさだけでなく、情報の過不足、説明の連続性、読み手の認知負荷まで考慮する。Use for any Japanese output. |
 | `survey-report` | Route a research request to Phase 1 (exploratory) or Phase 2 (verification and structuring), choose front, middle, or rear weighting and a reader level, and write the report. Deliver a map plus three questions, or a conclusion tied to its evidence. Use when routing research requests and writing landscape or decision-oriented survey reports. |
 | `narrative-report` | Use a business-narrative frame to shape a report in any field so that facts and changes carry context, meaning, a future to aim for, and the roles of the people involved. Use when a report in any field needs to explain why a change matters, what it means, and what future or choices it points toward—not merely prose or fictional storytelling. |
 | `skill-orchestration` | Decide how a caller and a callable skill are written when several skills are combined into one job. The boundary is the skill name and the other skill's procedure only; do not point at another skill's files. Use when writing or reviewing a skill that calls other skills, or a skill that other skills should be able to call. |
@@ -52,11 +52,16 @@ skills/
   japanese-prose/
     SKILL.md
     references/
-      reply.md
-      selection.md
-      from-english.md
+      reader.md
+      information.md
+      structure.md
       sentence.md
-      document.md
+      explanation.md
+      style.md
+      genres.md
+      from-english.md
+      revision.md
+      benchmark.md
 ```
 
 長い規則は `references/` に分ける。`SKILL.md` には、いつそのファイルを読むかを書く。
