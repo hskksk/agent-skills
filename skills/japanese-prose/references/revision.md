@@ -320,6 +320,6 @@
 - `style.md`：文体、トーン、表記
 - `genres.md`：文章の種類ごとの設計
 - `from-english.md`：英語由来の内容を自然な日本語に再構成する方法
-- `benchmark.md`：このスキルの品質を検証する評価セット
+- `../eval/benchmark.md`：このスキルの品質を検証する評価セット
 
 通常の推敲で評価用benchmarkを読み込む必要はない。benchmarkはスキルの開発・比較・回帰テストに使う。

@@ -61,10 +61,15 @@ skills/
       genres.md
       from-english.md
       revision.md
+    examples/
+      before-after.md
+      failure-cases.md
+    eval/
       benchmark.md
+      rubric.md
 ```
 
-長い規則は `references/` に分ける。`SKILL.md` には、いつそのファイルを読むかを書く。
+長い規則は `references/` に分ける。改善例と失敗例は `examples/`、スキル自体の評価基準は `eval/` に置く。`SKILL.md` には、いつそのファイルを読むかを書く。
 
 `skills.sh.json` は skills.sh のリポジトリページでのグループ表示を決める。インストール内容は変わらない。新しいスキルは `groupings` に追加する。グループのタイトルは、Claude Code マーケットプレイスの `category` になる。
 

@@ -169,7 +169,7 @@ const readMetadata = (directory) => {
 const assertReferencesExist = (directory, source, files) => {
   const fileSet = new Set(files);
   const referenced = source.matchAll(
-    /`((?:references|scripts|assets)\/[^`\s]+)`/g,
+    /`((?:references|scripts|assets|examples|eval)\/[^`\s]+)`/g,
   );
   for (const match of referenced) {
     const relativePath = match[1];

@@ -78,11 +78,11 @@ metadata:
 
 ---
 
-## 2. References の利用
+## 2. 参照資料の利用
 
-`references/` には、文章設計の各領域について、具体的な判断原則、実践方法、改善例を定義している。
+`references/` には、文章設計の各領域について、具体的な判断原則と実践方法を定義している。`examples/` には改善例と失敗例、`eval/` にはスキル自体の評価基準とテストセットを置く。
 
-SKILL.md は全体の設計思想と基本原則を定める。references は、それらを具体的な文章生成・編集に適用するための詳細なガイドとして扱う。
+SKILL.md は全体の設計思想と基本原則を定める。これらの資料は、それらを具体的な文章生成・編集に適用するための詳細なガイドとして扱う。
 
 ### 2.1 基本方針
 
@@ -108,29 +108,48 @@ SKILL.md は全体の設計思想と基本原則を定める。references は、
 | `references/genres.md` | 会話、技術文書、レポート、議事録など、文章の種類に応じた構成を選ぶとき |
 | `references/revision.md` | 生成済みの文章を検証・推敲するとき |
 | `references/from-english.md` | 英語から日本語への翻訳や英語由来の不自然な表現を修正するとき |
-| `references/benchmark.md` | スキル自体の品質を評価・比較・回帰テストするとき（通常の文章生成では参照しない） |
 
-### 2.3 読み込みの考え方
+### 2.3 Examples の利用
 
-短い会話や単純な回答では、必要なreferenceだけを参照する。すべてのファイルを毎回読み込む必要はない。
+`examples/` は、原則を具体的な文章の差分として確認するための資料である。通常の生成では必須ではない。
 
-一方、長い説明、専門的な解説、独立した文書を作成する場合は、複数のreferenceを組み合わせて参照する。
+| ファイル | 参照する場面 |
+|---|---|
+| `examples/before-after.md` | 改善の具体例と、その判断理由を確認したいとき |
+| `examples/failure-cases.md` | 失敗パターンを診断し、原因に応じた修正方針を決めるとき |
+
+例は特定の状況に対する解決例であり、そのまま当てはめない。背後にある判断原則を理解して適用する。
+
+### 2.4 Eval の利用
+
+`eval/` は、スキル自体の品質を評価・比較するための資料である。通常の文章生成や推敲では参照しない。
+
+| ファイル | 参照する場面 |
+|---|---|
+| `eval/benchmark.md` | スキルの変更を比較・回帰テストするとき |
+| `eval/rubric.md` | 出力を評価項目ごとに採点するとき |
+
+### 2.5 読み込みの考え方
+
+短い会話や単純な回答では、必要な資料だけを参照する。すべてのファイルを毎回読み込む必要はない。
+
+一方、長い説明、専門的な解説、独立した文書を作成する場合は、複数の資料を組み合わせて参照する。
 
 特に、次の組み合わせを基本とする。
 
-- 通常の文章生成：`reader.md`、`information.md`、`structure.md`、`sentence.md`
-- 概念・技術解説：上記に `explanation.md` を追加
-- 独立した文書：上記に `style.md`、`genres.md` を追加
-- 翻訳：`reader.md`、`information.md`、`structure.md`、`sentence.md`、`from-english.md`
-- 既存文章の推敲：`reader.md`、`information.md`、`structure.md`、`sentence.md`、`revision.md`
+- 通常の文章生成：`references/reader.md`、`references/information.md`、`references/structure.md`、`references/sentence.md`
+- 概念・技術解説：上記に `references/explanation.md` を追加
+- 独立した文書：上記に `references/style.md`、`references/genres.md` を追加
+- 翻訳：`references/reader.md`、`references/information.md`、`references/structure.md`、`references/sentence.md`、`references/from-english.md`
+- 既存文章の推敲：`references/reader.md`、`references/information.md`、`references/structure.md`、`references/sentence.md`、`references/revision.md`（必要に応じて `examples/before-after.md`、`examples/failure-cases.md`）
 
-必要に応じて他のreferenceも組み合わせる。
+必要に応じて他の資料も組み合わせる。
 
 読み込み対象は固定しない。文章の目的、複雑さ、修正内容に応じて追加・省略する。
 
-### 2.4 適用上の注意
+### 2.6 適用上の注意
 
-references は文章の品質を高めるための判断材料であり、すべてのルールを満たすこと自体が目的ではない。
+参照資料は文章の品質を高めるための判断材料であり、すべてのルールを満たすこと自体が目的ではない。
 
 あるルールを適用することで文章が不自然になったり、理解しにくくなったりする場合は、そのルールを機械的に適用しない。
 
