@@ -4,8 +4,9 @@ description: 日本語での回答、説明、技術文書、レポート、議�
 license: MIT
 metadata:
   author: hskksk
-  version: 2.0.0
+  version: 1.12.0
 ---
+
 
 # Japanese Prose — 読み手の理解を設計する
 

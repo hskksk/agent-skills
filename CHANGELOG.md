@@ -1,3 +1,16 @@
+# [1.12.0](https://github.com/hskksk/agent-skills/compare/v1.11.0...v1.12.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **japanese-prose:** link examples and eval references from SKILL.md ([6351cd2](https://github.com/hskksk/agent-skills/commit/6351cd2d79dfe4010448f2e1ae558b3b570d0748))
+* **japanese-prose:** reconcile the reference set and catalog ([a4d57a7](https://github.com/hskksk/agent-skills/commit/a4d57a79e5d969fb7d03927a7b11c0cd61485958))
+
+
+### Features
+
+* **japanese-prose:** rebuild the skill around reader understanding ([8212fd9](https://github.com/hskksk/agent-skills/commit/8212fd9f373e7080a4015ee817c4f1dabee7a215))
+
 # [1.11.0](https://github.com/hskksk/agent-skills/compare/v1.10.1...v1.11.0) (2026-12-01)
 
 
