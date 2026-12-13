@@ -81,6 +81,18 @@
       "repository": "https://github.com/hskksk/agent-skills"
     },
     {
+      "name": "markdoc-visualization",
+      "description": "Write Markdoc visual, graphics, model, and process tags as versioned JSON inside a standalone tag, and return that tag. Use when a document needs a semantic figure, a custom diagram, an interactive quantitative model, or a business-process document. Do not use it for core Markdoc, a D2 diagram, a section sidecar, or the host's validation command.",
+      "source": "./skills/markdoc-visualization",
+      "category": "Query and diagram",
+      "author": {
+        "name": "hskksk"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/hskksk/agent-skills/tree/main/skills/markdoc-visualization",
+      "repository": "https://github.com/hskksk/agent-skills"
+    },
+    {
       "name": "narrative-report",
       "description": "Use a business-narrative frame to shape a report in any field so that facts and changes carry context, meaning, a future to aim for, and the roles of the people involved. Use when a report in any field needs to explain why a change matters, what it means, and what future or choices it points toward—not merely prose or fictional storytelling.",
       "source": "./skills/narrative-report",
