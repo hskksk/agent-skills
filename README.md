@@ -39,6 +39,7 @@ Claude Code では、同じディレクトリをプラグインとして入れ�
 | `duckdb-sql` | Write analytical DuckDB SQL. Choose Friendly SQL, nested types, direct file queries, PIVOT, and macros. Use when writing or reviewing analytical DuckDB SQL. |
 | `d2-diagram` | Write a D2 diagram with elk, a d2-legend, fully qualified keys, a markdown title, and ${} substitution. Use when writing or fixing a D2 diagram. |
 | `markdoc` | Write Markdoc with its tags, attributes, annotations, variables, functions, conditionals, and partials, and return that source. Use when writing or revising a Markdoc document. Do not use it for a host's custom tag set, a validation command, or the output language. |
+| `markdoc-visualization` | Write Markdoc visual, graphics, model, and process tags as versioned JSON inside a standalone tag, and return that tag. Use when a document needs a semantic figure, a custom diagram, an interactive quantitative model, or a business-process document. Do not use it for core Markdoc, a D2 diagram, a section sidecar, or the host's validation command. |
 
 ## スキルの置き方
 

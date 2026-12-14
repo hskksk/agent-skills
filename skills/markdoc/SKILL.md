@@ -22,7 +22,7 @@ A custom tag, a custom function, and the variable name for frontmatter exist onl
 
 Do not use it for:
 
-- The host's inventory of custom tags
+- The host's inventory of custom tags. `visual`, `graphics`, `model`, and `process` are `markdoc-visualization`
 - The command that validates or previews the file
 - Which language the prose is written in
 
