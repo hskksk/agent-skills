@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/hskksk/agent-skills/compare/v1.12.0...v1.13.0) (2026-12-14)
+
+
+### Features
+
+* add markdoc-visualization skill ([be92e5d](https://github.com/hskksk/agent-skills/commit/be92e5d24be5b07e12c2fb330e3ec71049e27c6a))
+
 # [1.12.0](https://github.com/hskksk/agent-skills/compare/v1.11.0...v1.12.0) (2026-12-06)
 
 
